@@ -1,0 +1,47 @@
+🚀 HOW TO RUN IN TERMINAL (STEP BY STEP)
+===========================================
+
+Step 1: Open Terminal
+   - Press Windows key
+   - Type "cmd" and press Enter
+   (Black window opens)
+
+Step 2: Go to project folder
+   Copy and paste this exactly:
+   
+   cd "C:\Users\MAHESH M SALAVADAGI\Desktop\placement-portal"
+   
+Step 3: Install (only first time)
+   Type:
+   
+   npm install
+   
+Step 4: Start the server
+   Type:
+   
+   npm start
+   
+Step 5: Open browser
+   - Open Chrome/Edge
+   - Type: http://localhost:3000
+   - Press Enter
+
+Step 6: Stop server
+   - Go back to terminal
+   - Press Ctrl + C
+   - Type Y and press Enter
+
+===========================================
+📝 COMMON COMMANDS:
+
+Restart server:
+   Ctrl + C  (to stop)
+   npm start (to start again)
+
+If port error (already running):
+   taskkill /F /IM node.exe
+   npm start
+
+Check if running:
+   http://localhost:3000 in browser
+

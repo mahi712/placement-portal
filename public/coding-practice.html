@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Practice - Type & Test</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editor { width: 100%; height: 200px; font-family: monospace; font-size: 14px; padding: 10px; border: 2px solid #667eea; border-radius: 10px; }
+        .test-result { margin-top: 1rem; padding: 1rem; border-radius: 10px; }
+        .pass { background: #d4edda; color: #155724; }
+        .fail { background: #f8d7da; color: #721c24; }
+        .problem { background: #f8f9ff; padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>🎯 Placement Portal</h1>
+        <div class="nav-links">
+            <a href="index.html">🏠 Home</a>
+            <a href="quiz.html">📚 Quiz</a>
+            <a href="interviews.html">🎤 Interviews</a>
+            <a href="coding.html">💻 Coding</a>
+            <a href="coding-practice.html">⌨️ Practice</a>
+            <a href="resume.html">📄 Resume</a>
+        </div>
+    </nav>
+
+    <main style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <h2>⌨️ Live Coding Practice</h2>
+        <p>Type code → Run → Instant result!</p>
+
+        <div class="problem">
+            <h3>1. Reverse String</h3>
+            <p>Write function: <code>reverseString("hello")</code> → <code>"olleh"</code></p>
+            <textarea class="editor" id="code1" placeholder="// Type here
+function reverseString(str) {
+  return str.split('').reverse().join('');
+}">function reverseString(str) {
+  return str.split('').reverse().join('');
+}</textarea>
+            <button onclick="testCode1()">🧪 Test Code</button>
+            <div id="result1" class="test-result"></div>
+        </div>
+
+        <div class="problem">
+            <h3>2. Find Largest Number</h3>
+            <p>Write function: <code>findLargest([3,1,4,1,5])</code> → <code>5</code></p>
+            <textarea class="editor" id="code2" placeholder="// Type here
+function findLargest(arr) {
+  return Math.max(...arr);
+}">function findLargest(arr) {
+  return Math.max(...arr);
+}</textarea>
+            <button onclick="testCode2()">🧪 Test Code</button>
+            <div id="result2" class="test-result"></div>
+        </div>
+
+        <div class="problem">
+            <h3>3. Palindrome Check</h3>
+            <p>Check: <code>isPalindrome("racecar")</code> → <code>true</code></p>
+            <textarea class="editor" id="code3" placeholder="// Type here
+function isPalindrome(str) {
+  const reversed = str.split('').reverse().join('');
+  return str === reversed;
+}">function isPalindrome(str) {
+  const reversed = str.split('').reverse().join('');
+  return str === reversed;
+}</textarea>
+            <button onclick="testCode3()">🧪 Test Code</button>
+            <div id="result3" class="test-result"></div>
+        </div>
+
+        <div class="problem">
+            <h3>4. Factorial</h3>
+            <p>Calculate: <code>factorial(5)</code> → <code>120</code></p>
+            <textarea class="editor" id="code4" placeholder="// Type here
+function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n-1);
+}">function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n-1);
+}</textarea>
+            <button onclick="testCode4()">🧪 Test Code</button>
+            <div id="result4" class="test-result"></div>
+        </div>
+    </main>
+
+    <script>
+        function testCode(id) {
+            try {
+                const code = document.getElementById(`code${id}`).value;
+                const func = new Function(`return ${code}`);
+                return func();
+            } catch (e) {
+                return `Error: ${e.message}`;
+            }
+        }
+
+        function testCode1() {
+            const result = testCode(1);
+            const expected = 'olleh';
+            const pass = result === expected;
+            document.getElementById('result1').innerHTML = `
+                <strong>Output:</strong> "${result}"<br>
+                <strong>Expected:</strong> "${expected}"<br>
+                <span class="${pass ? 'pass' : 'fail'}">Status: ${pass ? '✅ PASS' : '❌ FAIL'}</span>
+            `;
+        }
+
+        function testCode2() {
+            const result = testCode(2)([3,1,4,1,5]);
+            const expected = 5;
+            const pass = result === expected;
+            document.getElementById('result2').innerHTML = `
+                <strong>Output:</strong> ${result}<br>
+                <strong>Expected:</strong> ${expected}<br>
+                <span class="${pass ? 'pass' : 'fail'}">Status: ${pass ? '✅ PASS' : '❌ FAIL'}</span>
+            `;
+        }
+
+        function testCode3() {
+            const result = testCode(3)('racecar');
+            const expected = true;
+            const pass = result === expected;
+            document.getElementById('result3').innerHTML = `
+                <strong>Output:</strong> ${result}<br>
+                <strong>Expected:</strong> ${expected}<br>
+                <span class="${pass ? 'pass' : 'fail'}">Status: ${pass ? '✅ PASS' : '❌ FAIL'}</span>
+            `;
+        }
+
+        function testCode4() {
+            const result = testCode(4)(5);
+            const expected = 120;
+            const pass = result === 120;
+            document.getElementById('result4').innerHTML = `
+                <strong>Output:</strong> ${result}<br>
+                <strong>Expected:</strong> 120<br>
+                <span class="${pass ? 'pass' : 'fail'}">Status: ${pass ? '✅ PASS' : '❌ FAIL'}</span>
+            `;
+        }
+    </script>
+</body>
+</html>

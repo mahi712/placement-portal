@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Challenges - Placement Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">← Back to Home</a>
+        </nav>
+        <h1>💻 Coding Challenges</h1>
+    </header>
+    
+    <main>
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <h3>1. Reverse String</h3>
+                <p>Write a function to reverse a string</p>
+                <pre><code>function reverseString(str) {
+  return str.split('').reverse().join('');
+}</code></pre>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>2. Find Largest Number</h3>
+                <p>Find largest number in array</p>
+                <pre><code>function findLargest(arr) {
+  return Math.max(...arr);
+}</code></pre>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>3. Palindrome Check</h3>
+                <p>Check if string is palindrome</p>
+                <pre><code>function isPalindrome(str) {
+  const reversed = str.split('').reverse().join('');
+  return str === reversed;
+}</code></pre>
+            </div>
+            
+            <div class="challenge-card">
+                <h3>4. Factorial</h3>
+                <p>Calculate factorial of number</p>
+                <pre><code>function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}</code></pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

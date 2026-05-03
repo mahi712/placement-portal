@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Placement Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">← Back to Home</a>
+        </nav>
+        <h1>📝 Practice Quiz</h1>
+    </header>
+    
+    <main>
+        <div class="quiz-container">
+            <% quizzes.forEach((quiz, index) => { %>
+                <div class="quiz-item">
+                    <h3>Q<%= index + 1 %>: <%= quiz.question %></h3>
+                    <% quiz.options.forEach(option => { %>
+                        <label>
+                            <input type="radio" name="q<%= index %>" disabled> <%= option %>
+                        </label><br>
+                    <% }); %>
+                    <p><strong>Answer:</strong> <%= quiz.answer %></p>
+                </div>
+            <% }); %>
+            
+            <div class="quiz-form">
+                <h3>Add New Question</h3>
+                <form action="/quiz/add" method="POST">
+                    <textarea name="question" placeholder="Enter question" required></textarea><br>
+                    <input type="text" name="option1" placeholder="Option 1" required><br>
+                    <input type="text" name="option2" placeholder="Option 2" required><br>
+                    <input type="text" name="option3" placeholder="Option 3" required><br>
+                    <input type="text" name="answer" placeholder="Correct Answer" required><br>
+                    <button type="submit">Add Question</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
