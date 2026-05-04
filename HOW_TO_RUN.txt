@@ -23,7 +23,7 @@ Step 4: Start the server
    
 Step 5: Open browser
    - Open Chrome/Edge
-   - Type: http://localhost:3000
+   - Type: http://localhost:5000
    - Press Enter
 
 Step 6: Stop server
@@ -43,5 +43,5 @@ If port error (already running):
    npm start
 
 Check if running:
-   http://localhost:3000 in browser
+   http://localhost:5000 in browser
 

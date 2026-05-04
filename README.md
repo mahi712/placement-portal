@@ -23,7 +23,7 @@ npm install
 5. Edit `.env` file:
 ```
 MONGODB_URI=mongodb+srv://yourusername:yourpassword@cluster0.xxxx.mongodb.net/placement_portal?retryWrites=true&w=majority
-PORT=3000
+PORT=5000
 ```
 **Replace `yourusername:yourpassword@cluster0.xxxx` with your actual string**
 
@@ -31,10 +31,10 @@ PORT=3000
 ```
 npm start
 ```
-**See: `🚀 Server running on http://localhost:3000`**
+**See: `🚀 Server running on http://localhost:5000`**
 
 ### Step 4: Test in Browser
-1. Open browser → `http://localhost:3000`
+1. Open browser → `http://localhost:5000`
 2. Click links: Home → Quiz → Interviews → Coding → Resume
 3. **Quiz works immediately!** (no DB needed for demo)
 
@@ -73,18 +73,18 @@ app.get('/api/quizzes', async (req, res) => {
 | `MongoServerError` | Check `.env` MONGODB_URI |
 | `EADDRINUSE` | Kill process: `taskkill /f /im node.exe` |
 | `CORS error` | Already fixed with cors() |
-| Page blank | Check `http://localhost:3000` (not file://) |
+| Page blank | Check `http://localhost:5000` (not file://) |
 
 ## 📱 Test Checklist:
 - [ ] `npm start` → Server running
-- [ ] `localhost:3000` → Home page loads
+- [ ] `localhost:5000` → Home page loads
 - [ ] Quiz → Answer questions → See score
 - [ ] Other pages → Data loads
 - [ ] Mobile → Responsive design works
 
 ## 🎉 Success!
 **You built a FULL-STACK app as a BEGINNER!**
-Share: `http://localhost:3000`
+Share: `http://localhost:5000`
 
 **Next Steps:**
 1. Add more questions to API routes

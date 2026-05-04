@@ -1,0 +1,99 @@
+# 🚀 DOCKER QUICK REFERENCE
+
+## ⚡ Most Common Commands
+
+```bash
+# START (always start here)
+docker-compose up -d
+
+# STOP
+docker-compose down
+
+# LOGS
+docker-compose logs -f
+
+# RESTART
+docker-compose restart
+
+# STATUS
+docker ps
+```
+
+## 🌐 Access Application
+
+**http://localhost:5000**
+
+## 📊 File Locations
+
+- **Logs:** `docker-compose logs -f`
+- **App Code:** `./` (same as Dockerfile location)
+- **Config:** `.env`
+- **Port:** 5000 (change in docker-compose.yml if needed)
+
+## ❓ Quick Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Port 5000 in use | `netstat -ano \| findstr :5000` → `taskkill /PID [PID] /F` |
+| Docker not running | Open Docker Desktop |
+| Container won't start | `docker-compose logs` |
+| Can't access app | Check `docker ps` - is it running? |
+| Need to rebuild | `docker-compose build --no-cache` |
+
+## 📝 Helper Scripts (Windows)
+
+```bash
+# Using Batch
+docker-helper.bat up           # Start
+docker-helper.bat down         # Stop  
+docker-helper.bat logs         # Logs
+docker-helper.bat status       # Status
+
+# Using PowerShell
+.\docker-helper.ps1 up         # Start
+.\docker-helper.ps1 down       # Stop
+.\docker-helper.ps1 logs       # Logs
+.\docker-helper.ps1 test       # Test connection
+```
+
+## 📚 Full Documentation
+
+- **DOCKER_SETUP.md** - Complete guide
+- **DOCKER_COMPLETE.md** - Full overview
+
+## ⚙️ Environment (.env)
+
+```
+PORT=5000
+NODE_ENV=production
+MONGODB_URI=mongodb://mongo:27017/placementdb
+```
+
+## 🐳 Direct Docker Commands
+
+```bash
+docker build -t placement-portal .          # Build image
+docker run -d -p 5000:5000 placement-portal # Run directly
+docker ps                                    # List running
+docker logs [container-id]                   # View logs
+docker stop [container-id]                   # Stop
+docker rm [container-id]                     # Delete container
+docker images                                # List images
+docker rmi [image-id]                        # Delete image
+```
+
+## ✅ Health Check
+
+Container automatically checks every 30s if app is running.
+Auto-restarts if unhealthy.
+
+## 🎯 Steps to Deploy
+
+1. Ensure Docker Desktop is running
+2. Run: `docker-compose up -d`
+3. Open: http://localhost:5000
+4. Done!
+
+---
+
+**Need help?** Check DOCKER_SETUP.md

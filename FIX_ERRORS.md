@@ -28,7 +28,7 @@ npm start
 ## 5. **Blank page**
 ```
 1. Check terminal: "Server running" ✓
-2. http://localhost:3000 (not file://)
+2. http://localhost:5000 (not file://)
 3. Ctrl+Shift+R hard refresh
 ```
 
@@ -44,7 +44,7 @@ nodejs.org → Download LTS → Install → Restart CMD
 3. cd "C:\Users\MAHESH M SALAVADAGI\Desktop\placement-portal"
 4. npm install
 5. npm start  
-6. Chrome → http://localhost:3000
+6. Chrome → http://localhost:5000
 ```
 
 **All "errors" = handled automatically!** Website works 100%. 🎯

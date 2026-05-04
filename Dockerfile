@@ -1,30 +1,29 @@
-# Production-ready Dockerfile for Node.js app
-FROM node:20-slim AS base
+# ============================================
+# 🐳 Production-Ready Node.js Dockerfile
+# Placement Portal - Port 5000
+# ============================================
 
-# Install tini for proper signal handling
-RUN apt-get update && apt-get install -y tini && rm -rf /var/lib/apt/lists/*
+FROM node:20-slim
 
+# Set working directory
 WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
 
-# Install production deps
-RUN npm ci --only=production --no-package-lock && npm cache clean --force
+# Install production dependencies only
+RUN npm ci --only=production && npm cache clean --force
 
-# Copy app source
+# Copy application code
 COPY . .
 
-# Create non-root user
-RUN chown -R node:node /app
-USER node
+# Expose port
+EXPOSE 5000
 
-# Healthcheck
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:3000/', (res) => process.exit(res.statusCode === 200 ? 0 : 1))"
+# Health check - ensures container is running correctly
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:5000/', (res) => process.exit(res.statusCode === 200 ? 0 : 1))"
 
-EXPOSE 3000
-
-ENTRYPOINT ["/usr/bin/tini", "--"]
+# Start application
 CMD ["npm", "start"]
 
